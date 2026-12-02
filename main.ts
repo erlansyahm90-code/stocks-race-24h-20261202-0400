@@ -15,9 +15,9 @@
 // A mean-reversion dip sleeve runs one tranche per symbol (budgets below): flat and cooled down,
 // it buys when the close is at least its threshold under the close K bars back; holding, it sells
 // the whole tranche at a target gain, a stop loss, or a timeout. An adaptive pacer tranche watches
-// the filled-trade pace: when the count projects under the 20-trade guardrail it buys the symbol
-// with the best trailing 30-bar momentum on a fixed cadence and exits on target, stop or hold
-// time. Every order of a reply shares one cash pool and one weight-cap room, exactly as the
+// the filled-trade pace: when the count projects under the 20-trade guardrail (pace check
+// trades < (bar + 1) / 1440 * 22 - 2) it buys, on a 40-bar cadence, the symbol with the best
+// trailing 30-bar momentum and exits on target, stop or hold time. Every order of a reply shares one cash pool and one weight-cap room, exactly as the
 // executor clamps them. The engine is deterministic: no clock, no randomness, state folds in
 // from each batch's fills and account alone.
 
